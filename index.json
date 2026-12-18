@@ -1,0 +1,29 @@
+{
+  "version": "v1",
+  "blocklist": [],
+  "data": [
+    {
+      "schema_version": "1.0.0",
+      "id": "fyy_maya_fbx",
+      "name": "FBX\u584c\u9677\u5bfc\u51fa",
+      "tagline": "Repair normals, collapse models and export layered FBX",
+      "version": "2.6.0",
+      "type": "add-on",
+      "maintainer": "FYY",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.2.0",
+      "permissions": {
+        "files": "Write FBX files and local review reports"
+      },
+      "tags": [
+        "3D View",
+        "Import-Export"
+      ],
+      "archive_url": "./fyy_maya_fbx-2.6.0.zip",
+      "archive_size": 55459,
+      "archive_hash": "sha256:7085f9c1e738315a6f276b43ce45f6294ea1a76fd967e218f611636ab12512f8"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FBX 塌陷导出 · FYY</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#12161c;color:#f2f4f6;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}main{width:min(960px,90%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header,footer{padding:24px 0;color:#a9b7c4;font-size:14px}header{border-bottom:1px solid #38404b}b,em{color:#ffae63;font-style:normal}h1{font-size:clamp(36px,6.8vw,68px);letter-spacing:-.04em;line-height:1.18;margin:18px 0}h2{font-size:21px;margin:0 0 10px}p{color:#c0cad4;margin:0 0 18px}a,button{display:inline-block;background:#ffac62;border:0;border-radius:8px;padding:12px 24px;color:#1b1c20;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}a:hover,button:hover{filter:brightness(1.1)}section{padding:40px 0;border-bottom:1px solid #38404b}.intro{display:grid;grid-template-columns:1fr 28%;align-items:center;padding:52px 0}svg{width:100%}.split{display:grid;grid-template-columns:1fr 1fr;gap:40px}small{display:block;margin-top:12px;color:#9eadba}input{flex:1;min-width:180px;background:#11151b;color:#d2e3ed;border:1px solid #53606d;border-radius:6px;padding:14px;font:14px monospace}button{background:#d1e4eb;padding:9px 20px}.notice{color:#ffce9f;margin:12px 0 0;font-size:14px}footer{font-size:13px}@media(max-width:650px){.intro,.split{grid-template-columns:1fr}svg{display:none}.split{gap:20px}section,.intro{padding:28px 0}input{width:100%}}
+</style>
+<main>
+<header><strong>FYY　/　Blender 工具</strong><span>支持 Blender 5.2 起　·　本地运行</span></header>
+<section class="intro"><div><b>BLENDER　→　FBX</b><h1>FBX 塌陷导出</h1>
+<p>展开几何节点实例，修复法线，将当前视图层分层导出到 Maya 等软件。支持封闭壳朝外、平面转向和材质风险检查。</p>
+<a id="download" href="./fyy_maya_fbx-2.6.0.zip" download>下载安装包　v2.6.0</a>
+<small>保留 ZIP 格式 · 插件运行无需账号或令牌</small></div>
+<svg viewBox="0 0 240 240" fill="none" stroke="#ffa557" stroke-width="2" aria-hidden="true">
+<g stroke-linejoin="round"><path d="M20 153 120 99 220 153 120 209Z" fill="#362a24"/><path d="M20 117 120 63 220 117 120 173Z" fill="#614130"/><path d="M20 81 120 27 220 81 120 137Z" fill="#a96031"/><path d="M20 81v72m100-16v72m100-128v72" stroke-dasharray="4 6"/><path d="M70 54l100 55M70 109l100-55" stroke="#ffd3a2"/></g></svg></section>
+<section><h2><em>01　</em>在 Blender 内安装与更新</h2>
+<p>打开「编辑 → 偏好设置 → 获取扩展 → 存储库」，按 ＋ 添加远程存储库，粘贴下方地址。刷新后搜索「FBX塌陷导出」并安装。以后在「获取扩展」里检查更新。</p>
+<div class="row"><input aria-label="Blender 更新地址" readonly id="url" onclick="this.select()"><button id="copy">复制更新地址</button></div>
+<small id="status" role="status">安装与更新需要联网。已从磁盘安装过的用户，请先保存工程，停用本地旧版后再从此仓库安装，避免重复加载。旧版手动分层需重新指定。</small></section>
+<section class="split"><div><h2><em>02　</em>也可以离线安装</h2><p>下载上方 ZIP，在「获取扩展」右上角菜单选择「从磁盘安装」。使用这种方式时，后续版本需手动下载安装。</p></div>
+<div><h2><em>03　</em>开始使用</h2><p>切到物体模式，在 3D 视图按 N，打开「FBX塌陷导出」。先扫描分层，再执行导出。</p><p class="notice">原地塌陷和独立修复前请另存工程。刻意朝内的房间或天空球请关闭封闭壳自动朝外。</p></div></section>
+<footer><span>维护者 FYY　·　原作者署名见包内说明</span><span>GPL-3.0-or-later　·　源码及许可随包提供</span></footer>
+</main>
+<script>
+const field=document.querySelector('#url'),btn=document.querySelector('#copy'),note=document.querySelector('#status'),link=document.querySelector('#download');
+const local=location.protocol==='file:';
+field.value=local?'https://plutofyy.github.io/fbx-tools/index.json':new URL('./index.json',location.href).href;
+if(local)note.textContent='本地预览 · 上面的地址在发布到指定 GitHub Pages 网站后才生效。';
+btn.onclick=async()=>{field.select();try{await navigator.clipboard.writeText(field.value);btn.textContent='已复制'}catch{btn.textContent='请按 Ctrl+C'}};
+if(!local)fetch(field.value,{cache:'no-store'}).then(r=>r.json()).then(index=>{
+ const pkg=index.data.find(i=>i.id==='fyy_maya_fbx');
+ if(!pkg||!/^\.\/[a-z0-9_.-]+\.zip$/i.test(pkg.archive_url))throw Error();
+ link.href=pkg.archive_url;link.textContent='下载安装包　v'+pkg.version;
+}).catch(()=>{note.textContent='暂时无法读取更新索引。请稍后重试。'});
+</script>
+</html>
